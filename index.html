@@ -1,378 +1,828 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boca Med Spa - Opening Soon | VIP Early Access</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        .font-playfair { font-family: 'Playfair Display', serif; }
-        .font-inter { font-family: 'Inter', sans-serif; }
-        .gradient-bg { background: linear-gradient(135deg, #ae9c86 0%, #bbae9c 100%); }
-        .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
-        .countdown-box { background: linear-gradient(145deg, #f6f2ec, #dccfbe); box-shadow: 20px 20px 60px #bab0a0, -20px -20px 60px #ffffff; }
-        .luxury-icon { width: 48px; height: 48px; stroke: #ae9c86; stroke-width: 1.5; fill: none; }
-        .luxury-icon-sm { width: 32px; height: 32px; stroke: #ae9c86; stroke-width: 1.5; fill: none; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boca Med Spa - Coming Soon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    /* Brand palette from kit */
+    :root{
+      --brand-50:#f6f2ec; /* ivory */
+      --brand-200:#dccfbe; /* sand */
+      --brand-300:#bab0a0; /* taupe gray */
+      --brand-400:#bbae9c; /* warm taupe (light) */
+      --brand-500:#ae9c86; /* warm taupe (primary) */
+    }
+    html { scroll-behavior: smooth; }
+    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.6); }
+    .grad { background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(221, 207, 190, 0.45), transparent),
+      radial-gradient(900px 500px at -10% 20%, rgba(186, 176, 160, 0.35), transparent),
+      linear-gradient(180deg, var(--brand-50), #ffffff 40%, var(--brand-50)); }
+    .soft-shadow { box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+    /* Utilities */
+    .btn-primary{ background: var(--brand-500); color:#fff; }
+    .btn-primary:hover{ background: var(--brand-400); }
+    .btn-outline{ border-color: var(--brand-300); }
+    .btn-outline:hover{ border-color: var(--brand-400); }
+    .link-brand:hover{ color: var(--brand-500); }
+    .pill-brand{ background: rgba(246,242,236,0.9); }
+    .chip{ background: rgba(219,207,190,0.25); color: #4b5563; }
+    .border-brand{ border-color: var(--brand-200); }
+    .bg-brand-50{ background: var(--brand-50); }
+    .bg-brand-200{ background: var(--brand-200); }
+    .bg-brand-300{ background: var(--brand-300); }
+    .bg-brand-400{ background: var(--brand-400); }
+    .bg-brand-500{ background: var(--brand-500); }
+
+    /* Smooth scroll offset for sticky header */
+    .anchor-section { scroll-margin-top: 92px; }
+
+    /* Hide mobile scrollbars in sliders */
+    .no-scrollbar::-webkit-scrollbar{ display: none; }
+    .no-scrollbar{ -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Fade up animation */
+    @media (prefers-reduced-motion: no-preference){
+      .reveal-up{ opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+      .reveal-up.is-visible{ opacity:1; transform: none; }
+    }
+
+    /* Luxury carousel styles */
+    .lux-carousel{ position: relative; }
+    .lux-track{ scroll-snap-type: x mandatory; }
+    .lux-slide{ transform: scale(.965); opacity:.88; transition: transform .6s ease, box-shadow .6s ease, opacity .6s ease; }
+    .lux-slide[aria-current="true"]{ transform: scale(1); opacity:1; box-shadow: 0 24px 48px rgba(0,0,0,.08); }
+    .lux-nav{ position:absolute; top:50%; transform:translateY(-50%); height:48px; width:48px; border-radius:9999px; background:#fff; border:1px solid var(--brand-200); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+    .lux-nav:hover{ background:var(--brand-50); }
+    .lux-nav.prev{ left:8px; }
+    .lux-nav.next{ right:8px; }
+    .lux-dots .lux-dot{ height:8px; width:8px; border-radius:9999px; background: var(--brand-200); opacity:.7; transition: opacity .3s ease, transform .3s ease; }
+    .lux-dots .lux-dot.is-active{ background: var(--brand-500); opacity:1; transform: scale(1.1); }
+
+    /* Responsive slide widths for peek effect */
+    .lux-slide{ min-width:84%; }
+    @media (min-width:768px){ .lux-slide{ min-width:60%; } }
+    @media (min-width:1024px){ .lux-slide{ min-width:32%; } }
+  /* --- Padding upgrade (drop-in) --- */
+    :root{
+      --section-pad: 5rem;      /* mobile */
+      --section-pad-md: 8rem;   /* md+ */
+    }
+    /* Sections */
+    section#why,
+    section#treatments,
+    section#location,
+    section#vip,
+    section#faq{
+      padding-top: var(--section-pad) !important;
+      padding-bottom: var(--section-pad) !important;
+    }
+    @media (min-width:768px){
+      section#why,
+      section#treatments,
+      section#location,
+      section#vip,
+      section#faq{
+        padding-top: var(--section-pad-md) !important;
+        padding-bottom: var(--section-pad-md) !important;
+      }
+    }
+    /* Hero block spacing */
+    section.grad .mx-auto{
+      padding-top: 8rem !important;
+      padding-bottom: 11rem !important;
+    }
+    /* Site gutters - wider side padding on containers */
+    .mx-auto.max-w-7xl,
+    .mx-auto.max-w-5xl{
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    @media (min-width:768px){
+      .mx-auto.max-w-7xl,
+      .mx-auto.max-w-5xl{
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+    /* Card padding - soft bump */
+    .rounded-3xl.border{ padding: 1.75rem !important; }
+    /* Anchor offset - slightly larger for the taller header */
+    .anchor-section{ scroll-margin-top: 108px !important; }
+  /* Treatments carousel extra spacing */
+    #treatmentsCarousel .lux-dots{ margin-bottom: 2.5rem; }
+    @media (min-width:768px){ #treatmentsCarousel .lux-dots{ margin-bottom: 3.5rem; } }
+  /* Treatments slides fill the card */
+    .lux-slide{ position: relative; aspect-ratio: 4 / 3; }
+    @media (min-width:768px){ .lux-slide{ aspect-ratio: 16 / 10; } }
+    .lux-slide img.media{ display:block; }
+  /* Early buzz - luxe testimonials */
+    .lux-t{ position: relative; }
+    .lux-t-viewport{ position: relative; min-height: 260px; }
+    .lux-t-item{ position:absolute; inset:0; opacity:0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+    .lux-t-item.is-active{ position:relative; opacity:1; transform:none; }
+    .lux-t-quote{ font-size: clamp(1.125rem, 1vw + 1rem, 1.375rem); line-height: 1.6; }
+    .lux-t-mark{ height: 28px; width: 28px; border-radius: 9999px; background: var(--brand-50); border: 1px solid var(--brand-200); display:flex; align-items:center; justify-content:center; }
+    .lux-t-mark svg{ width: 14px; height: 14px; opacity:.7; }
+    .lux-t-dots .lux-dot{ height:8px; width:8px; border-radius:9999px; background: var(--brand-200); opacity:.7; transition: opacity .3s ease, transform .3s ease; }
+    .lux-t-dots .lux-dot.is-active{ background: var(--brand-500); opacity:1; transform: scale(1.1); }
+  </style>
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness","MedicalSpa"],
+    "name": "Boca Med Spa",
+    "image": "https://example.com/logo.png",
+    "@id": "https://example.com/boca-med-spa",
+    "url": "https://example.com/boca-med-spa-coming-soon",
+    "telephone": "+1-555-555-5555",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "750 S Rampart Blvd Ste 4",
+      "addressLocality": "Las Vegas",
+      "addressRegion": "NV",
+      "postalCode": "89145",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 36.1590,
+      "longitude": -115.3330
+    },
+    "sameAs": [
+      "https://www.facebook.com/bocamedspa",
+      "https://www.instagram.com/bocamedspa"
+    ],
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "10:00",
+      "closes": "18:00"
+    }],
+    "makesOffer": [{
+      "@type": "Offer",
+      "name": "VIP Early Access",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://example.com/boca-med-spa-coming-soon#vip"
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "When is the opening?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our target launch is this coming season. Exact date will be announced soon."
+      }
+    },{
+      "@type": "Question",
+      "name": "What treatments will be offered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We will offer injectables, skin rejuvenation, body contouring, and wellness boosters at launch."
+      }
+    },{
+      "@type": "Question",
+      "name": "Do you offer consultations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. VIP members get first access to complimentary consultations."
+      }
+    }]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Boca Med Spa Grand Opening",
+    "startDate": "2025-11-01T10:00:00-05:00",
+    "endDate": "2025-11-07T18:00:00-05:00",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": {
+      "@type": "Place",
+      "name": "Boca Med Spa",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "750 S Rampart Blvd Ste 4",
+        "addressLocality": "Las Vegas",
+        "addressRegion": "NV",
+        "postalCode": "89145",
+        "addressCountry": "US"
+      }
+    },
+    "image": [
+      "https://example.com/opening-banner.jpg"
+    ],
+    "description": "Join us for the grand opening of Boca Med Spa with exclusive launch week perks and offers.",
+    "offers": {
+      "@type": "Offer",
+      "url": "https://example.com/boca-med-spa-coming-soon#vip",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2025-10-01T00:00:00-05:00"
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "Boca Med Spa",
+      "url": "https://example.com"
+    }
+  }
+  </script>
 </head>
-<body class="font-inter bg-gray-50">
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center relative overflow-hidden" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('./hero.jpg') center/cover;">
-        <div class="absolute inset-0 bg-black bg-opacity-20"></div>
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="text-center text-white max-w-4xl mx-auto">
-                <h1 class="font-playfair text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                    Experience a New Era of <span class="text-yellow-300">Beauty & Wellness</span> in Downtown
-                </h1>
-                <p class="text-xl mb-8 text-gray-100 leading-relaxed">
-                    Be the first to enjoy exclusive treatments, VIP perks, and grand opening specials at the city's most luxurious medical spa.
-                </p>
-                <button onclick="scrollToForm()" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold px-8 py-4 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
-                    Join the VIP List ✨
-                </button>
-            </div>
-            
-            <!-- Three Featured Logos Section -->
-            <div class="grid md:grid-cols-3 gap-8 mt-16 max-w-4xl mx-auto">
-                <div class="text-center">
-                    <h3 class="text-xl font-semibold mb-2 text-white">Luxury</h3>
-                    <p class="text-gray-200 text-sm">Medical-grade treatments</p>
-                </div>
-                
-                <div class="text-center">
-                    <h3 class="text-xl font-semibold mb-2 text-white">Licensed</h3>
-                    <p class="text-gray-200 text-sm">Expert medical aestheticians</p>
-                </div>
-                
-                <div class="text-center">
-                    <h3 class="text-xl font-semibold mb-2 text-white">Advanced</h3>
-                    <p class="text-gray-200 text-sm">Latest anti-aging treatments</p>
-                </div>
-            </div>
-        </div>
-        </div>
-    </section>
-    <!-- Featured Treatments -->
-    <section class="py-16 bg-gray-50">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-12">
-                <h2 class="font-playfair text-4xl font-bold text-gray-800 mb-4">Featured Treatments</h2>
-                <p class="text-xl text-gray-600">Preview our signature services launching soon</p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                    <h3 class="font-semibold text-xl mb-3 text-center">Botox & Fillers</h3>
-                    <p class="text-gray-600 text-center mb-4">Professional anti-aging injections for natural-looking results that enhance your beauty.</p>
-                    <button onclick="scrollToForm()" class="w-full hover:bg-opacity-80 font-medium py-2 rounded-lg transition-colors" style="background-color: #dccfbe; color: #ae9c86;">
-                        Reserve Early Access
-                    </button>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                    <h3 class="font-semibold text-xl mb-3 text-center">Laser Treatments</h3>
-                    <p class="text-gray-600 text-center mb-4">Advanced laser technology for skin resurfacing, hair removal, and rejuvenation.</p>
-                    <button onclick="scrollToForm()" class="w-full hover:bg-opacity-80 font-medium py-2 rounded-lg transition-colors" style="background-color: #dccfbe; color: #ae9c86;">
-                        Reserve Early Access
-                    </button>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                    <h3 class="font-semibold text-xl mb-3 text-center">Medical Facials</h3>
-                    <p class="text-gray-600 text-center mb-4">Customized clinical-grade facials designed to address your specific skin concerns.</p>
-                    <button onclick="scrollToForm()" class="w-full hover:bg-opacity-80 font-medium py-2 rounded-lg transition-colors" style="background-color: #dccfbe; color: #ae9c86;">
-                        Reserve Early Access
-                    </button>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                    <h3 class="font-semibold text-xl mb-3 text-center">Body Contouring</h3>
-                    <p class="text-gray-600 text-center mb-4">Non-invasive body sculpting treatments to help you achieve your ideal silhouette.</p>
-                    <button onclick="scrollToForm()" class="w-full hover:bg-opacity-80 font-medium py-2 rounded-lg transition-colors" style="background-color: #dccfbe; color: #ae9c86;">
-                        Reserve Early Access
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Countdown Section -->
-    <section class="py-16" style="background-color: #f6f2ec;">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="font-playfair text-4xl font-bold text-gray-800 mb-4">Grand Opening Countdown</h2>
-            <p class="text-xl text-gray-600 mb-8">Doors open soon! Secure your spot today and enjoy early-bird offers.</p>
-            
-            <div class="flex justify-center space-x-6 mb-8">
-                <div class="countdown-box rounded-2xl p-6 text-center">
-                    <div class="text-3xl font-bold" style="color: #ae9c86;" id="days">30</div>
-                    <div class="text-gray-700 font-medium">Days</div>
-                </div>
-                <div class="countdown-box rounded-2xl p-6 text-center">
-                    <div class="text-3xl font-bold" style="color: #ae9c86;" id="hours">12</div>
-                    <div class="text-gray-700 font-medium">Hours</div>
-                </div>
-                <div class="countdown-box rounded-2xl p-6 text-center">
-                    <div class="text-3xl font-bold" style="color: #ae9c86;" id="minutes">45</div>
-                    <div class="text-gray-700 font-medium">Minutes</div>
-                </div>
-                <div class="countdown-box rounded-2xl p-6 text-center">
-                    <div class="text-3xl font-bold" style="color: #ae9c86;" id="seconds">30</div>
-                    <div class="text-gray-700 font-medium">Seconds</div>
-                </div>
-            </div>
-        </div>
-    </section>
+<body class="text-slate-800 bg-brand-50">
+  <div id="top"></div>
+  <!-- Sticky top bar with CTA -->
+  <div id="siteHeader" class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-brand">
+    <div class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+      <!-- Logo + brand -->
+      <a href="#top" class="flex items-center gap-3">
+        <img style="width:120px; height:auto;" src="./logo.png" alt="Boca Med Spa" class="h-8 w-auto" />
+        <span class="sr-only">Boca Med Spa</span>
+      </a>
+      <!-- Desktop nav -->
+      <nav id="primaryNav" class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
+        <a href="#treatments" class="link-brand">Treatments</a>
+        <a href="#location" class="link-brand">Location</a>
+        <a href="#vip" class="link-brand">VIP Access</a>
+        <a href="#faq" class="link-brand">FAQ</a>
+        <a href="#vip" class="inline-flex items-center rounded-full px-4 py-2 font-medium text-white btn-primary soft-shadow">Join VIP List</a>
+      </nav>
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl border border-brand bg-white soft-shadow" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <!-- Mobile panel -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-brand bg-white/95 backdrop-blur">
+      <div class="mx-auto max-w-7xl px-4 py-4 flex flex-col gap-4 text-sm">
+        <a href="#treatments" class="link-brand" data-close-menu>Treatments</a>
+        <a href="#location" class="link-brand" data-close-menu>Location</a>
+        <a href="#vip" class="link-brand" data-close-menu>VIP Access</a>
+        <a href="#faq" class="link-brand" data-close-menu>FAQ</a>
+        <a href="#vip" class="inline-flex items-center rounded-xl px-4 py-2 font-medium text-white btn-primary soft-shadow" data-close-menu>Join VIP List</a>
+      </div>
+    </div>
+  </div>
 
-
-
-    <!-- Exclusive Offers -->
-    <section class="py-16 text-white" style="background: linear-gradient(135deg, #ae9c86 0%, #bbae9c 100%);">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-12">
-                <div class="inline-block bg-yellow-400 text-gray-900 px-4 py-2 rounded-full font-semibold mb-4">
-                    🎁 VIP Pre-Opening Exclusive
-                </div>
-                <h2 class="font-playfair text-4xl font-bold mb-4">Join Now & Receive</h2>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 stroke-white stroke-2 fill-none" viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="8"/>
-                            <path d="M21 21L16.65 16.65"/>
-                            <circle cx="11" cy="11" r="3"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Complimentary Skin Analysis</h3>
-                    <p class="text-gray-200">Professional consultation worth $150 - absolutely free for VIP members</p>
-                </div>
-                
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 stroke-white stroke-2 fill-none" viewBox="0 0 24 24">
-                            <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z"/>
-                            <circle cx="12" cy="10" r="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">VIP Membership Priority</h3>
-                    <p class="text-gray-200">First access to exclusive packages and member-only pricing</p>
-                </div>
-                
-                <div class="text-center">
-                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 stroke-white stroke-2 fill-none" viewBox="0 0 24 24">
-                            <path d="M8 2V5"/>
-                            <path d="M16 2V5"/>
-                            <rect x="3" y="4" width="18" height="18" rx="2"/>
-                            <path d="M3 10H21"/>
-                            <path d="M8 14H10"/>
-                            <path d="M14 14H16"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Grand Opening Event</h3>
-                    <p class="text-gray-200">Exclusive invitation to our launch party with champagne & mini treatments</p>
-                </div>
-            </div>
+  <!-- HERO -->
+  <section class="relative grad">
+    <div class="absolute inset-0">
+      <div class="h-full w-full bg-[url(./hero.jpg)] bg-cover bg-center opacity-20"></div>
+    </div>
+    <div class="relative mx-auto max-w-7xl px-4 py-28 md:py-36">
+      <div class="max-w-2xl glass rounded-3xl p-8 md:p-10 soft-shadow reveal-up">
+        <p class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-slate-700">
+          <span class="h-2 w-2 rounded-full bg-brand-300 animate-pulse"></span>
+          Coming soon to Summerlin - Las Vegas</p>
+        <h1 class="mt-3 text-4xl md:text-6xl font-extrabold leading-tight">
+          The future of aesthetics in Boca
+        </h1>
+        <p class="mt-4 text-lg md:text-xl text-slate-700">
+          Luxury care, natural results, and personalized plans designed for timeless confidence.
+        </p>
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <a href="#vip" class="inline-flex items-center justify-center rounded-2xl px-6 py-3 font-semibold soft-shadow btn-primary">Reserve VIP Access</a>
+          <a href="#why" class="inline-flex items-center justify-center rounded-2xl border px-6 py-3 font-semibold btn-outline">Explore the vision</a>
         </div>
-    </section>
+        <!-- Countdown -->
+        <div class="mt-8 grid grid-cols-4 gap-3 max-w-md text-center">
+          <div class="rounded-2xl bg-white p-4 soft-shadow">
+            <div id="dd" class="text-3xl font-bold">00</div>
+            <div class="text-xs uppercase tracking-widest text-slate-500">Days</div>
+          </div>
+          <div class="rounded-2xl bg-white p-4 soft-shadow">
+            <div id="hh" class="text-3xl font-bold">00</div>
+            <div class="text-xs uppercase tracking-widest text-slate-500">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-white p-4 soft-shadow">
+            <div id="mm" class="text-3xl font-bold">00</div>
+            <div class="text-xs uppercase tracking-widest text-slate-500">Minutes</div>
+          </div>
+          <div class="rounded-2xl bg-white p-4 soft-shadow">
+            <div id="ss" class="text-3xl font-bold">00</div>
+            <div class="text-xs uppercase tracking-widest text-slate-500">Seconds</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Lead Capture Form -->
-    <section id="vip-form" class="py-16 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="max-w-2xl mx-auto">
-                <div class="text-center mb-8">
-                    <h2 class="font-playfair text-4xl font-bold text-gray-800 mb-4">Claim Your VIP Spot</h2>
-                    <p class="text-xl text-gray-600">Limited spots available - join our exclusive list today!</p>
-                </div>
+  <!-- WHY SECTION -->
+  <section id="why" class="py-16 md:py-24 bg-white">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="max-w-2xl reveal-up">
+        <h2 class="text-3xl md:text-4xl font-bold">Why choose Boca Med Spa</h2>
+        <p class="mt-3 text-slate-600">Four pillars of our promise to clients in Summmerlin.</p>
+      </div>
+
+      <div class="mt-10 hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="group rounded-3xl border border-brand p-6 hover:border-brand hover:shadow-xl transition-all">
+          <!-- <img class="h-16 w-16 rounded-2xl object-cover mb-4" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" alt="Serene spa scene" loading="lazy" /> -->
+          <h3 class="font-semibold">Anti aging expertise</h3>
+          <p class="mt-2 text-sm text-slate-600">Advanced protocols for smooth, lifted, and refreshed results.</p>
+        </div>
+        <div class="group rounded-3xl border border-brand p-6 hover:border-brand hover:shadow-xl transition-all">
+          <!-- <img class="h-16 w-16 rounded-2xl object-cover mb-4" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop" alt="Natural skincare closeup" loading="lazy" /> -->
+          <h3 class="font-semibold">Natural look focus</h3>
+          <p class="mt-2 text-sm text-slate-600">Refine without overfilling using subtle, customized plans.</p>
+        </div>
+        <div class="group rounded-3xl border border-brand p-6 hover:border-brand hover:shadow-xl transition-all">
+          <!-- <img class="h-16 w-16 rounded-2xl object-cover mb-4" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop" alt="Luxury bath texture" loading="lazy" /> -->
+          <h3 class="font-semibold">Luxury experience</h3>
+          <p class="mt-2 text-sm text-slate-600">Quiet rooms, soft lighting, and a concierge approach end to end.</p>
+        </div>
+        <div class="group rounded-3xl border border-brand p-6 hover:border-brand hover:shadow-xl transition-all">
+          <!-- <img class="h-16 w-16 rounded-2xl object-cover mb-4" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop" alt="Clinic surface detail" loading="lazy" /> -->
+          <h3 class="font-semibold">Trusted team</h3>
+          <p class="mt-2 text-sm text-slate-600">Experienced providers recognized across Las Vegas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS SNEAK PEEK -->
+  <section id="treatments" class="anchor-section py-16 md:py-24 bg-brand-50">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="flex items-end justify-between gap-6 flex-wrap">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold">Treatments preview</h2>
+          <p class="mt-3 text-slate-600">Hover to reveal labels. Full menu at launch.</p>
+        </div>
+        <a href="#vip" class="inline-flex rounded-2xl border px-4 py-2 font-medium btn-outline">Get early offers</a>
+      </div>
+
+      <div class="mt-10 relative reveal-up lux-carousel" id="treatmentsCarousel" aria-label="Treatments carousel">
+        <!-- Edge fades -->
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[var(--brand-50)] via-[var(--brand-50)]/80 to-transparent z-10"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[var(--brand-50)] via-[var(--brand-50)]/80 to-transparent z-10"></div>
+
+        <div class="lux-track flex gap-6 overflow-x-auto no-scrollbar px-1 snap-x snap-mandatory" tabindex="0" role="group">
+          <!-- Slide: Wellness & Weight Management -->
+          <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Wellness & Weight Management">
+            <img src="./services/2.jpg" alt="Wellness and Weight Management" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <div class="text-base font-semibold tracking-tight">Wellness & Weight Management</div>
+              <ul class="mt-1 text-sm/relaxed opacity-95">
+                <li>GLP-1 Weight Loss Injections & IV Therapy (NAD+)</li>
                 
-                <form class="bg-gray-50 rounded-3xl p-8 shadow-lg" onsubmit="handleSubmit(event)">
-                    <div class="grid md:grid-cols-2 gap-6 mb-6">
-                        <div>
-                            <label class="block text-gray-700 font-medium mb-2">First Name</label>
-                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all">
-                        </div>
-                        <div>
-                            <label class="block text-gray-700 font-medium mb-2">Last Name</label>
-                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all">
-                        </div>
-                    </div>
-                    
-                    <div class="mb-6">
-                        <label class="block text-gray-700 font-medium mb-2">Email Address</label>
-                        <input type="email" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all">
-                    </div>
-                    
-                    <div class="mb-6">
-                        <label class="block text-gray-700 font-medium mb-2">Phone Number (Optional)</label>
-                        <input type="tel" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all">
-                    </div>
-                    
-                    <div class="mb-8">
-                        <label class="block text-gray-700 font-medium mb-2">Which treatments interest you most?</label>
-                        <select class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition-all">
-                            <option>Select your interest</option>
-                            <option>Botox & Fillers</option>
-                            <option>Laser Treatments</option>
-                            <option>Medical Facials</option>
-                            <option>Body Contouring</option>
-                            <option>All Services</option>
-                        </select>
-                    </div>
-                    
-                    <button type="submit" class="w-full text-white font-semibold py-4 rounded-xl text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:opacity-90" style="background: linear-gradient(135deg, #ae9c86 0%, #bbae9c 100%);">
-                        Unlock Pre-Opening Offers
-                    </button>
-                    
-                    <p class="text-sm text-gray-500 text-center mt-4">
-                        By joining, you agree to receive exclusive offers and updates. Unsubscribe anytime.
-                    </p>
-                </form>
+              </ul>
             </div>
-        </div>
-    </section>
+          </article>
 
-    <!-- Social Proof -->
-    <section class="py-16 bg-gray-50">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="font-playfair text-3xl font-bold text-gray-800 mb-8">Backed by Experts in Medical Aesthetics</h2>
-            
-            <div class="grid md:grid-cols-3 gap-8 mb-12">
-                <div class="bg-white rounded-2xl p-6 shadow-lg">
-                    <div class="flex justify-center mb-4">
-                        <svg class="luxury-icon" viewBox="0 0 24 24">
-                            <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z"/>
-                            <path d="M12 6V12L16 14"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">Board Certified</h3>
-                    <p class="text-gray-600">Licensed medical professionals with years of experience</p>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-6 shadow-lg">
-                    <div class="flex justify-center mb-4">
-                        <svg class="luxury-icon" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 6V12L16 14"/>
-                            <circle cx="12" cy="12" r="3"/>
-                            <path d="M8 8L16 16"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">FDA Approved</h3>
-                    <p class="text-gray-600">Only the safest, most effective treatments and equipment</p>
-                </div>
-                
-                <div class="bg-white rounded-2xl p-6 shadow-lg">
-                    <div class="flex justify-center mb-4">
-                        <svg class="luxury-icon" viewBox="0 0 24 24">
-                            <path d="M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z"/>
-                            <circle cx="12" cy="12" r="2"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-lg mb-2">5-Star Service</h3>
-                    <p class="text-gray-600">Committed to exceptional results and patient satisfaction</p>
-                </div>
+          <!-- Slide: Laser Hair Removal -->
+          <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Laser Hair Removal">
+            <img src="./services/6.jpg" alt="Laser Hair Removal" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <div class="text-base font-semibold tracking-tight">Advanced Aesthetic Treatments</div>
+              <ul class="mt-1 text-sm/relaxed opacity-95">
+                <li>Laser Hair Removal</li>
+              </ul>
             </div>
-        </div>
-    </section>
+          </article>
 
-    <!-- Final CTA -->
-    <section class="py-16 text-white" style="background: linear-gradient(135deg, #ae9c86 0%, #bbae9c 100%);">
-        <div class="container mx-auto px-6 text-center">
-            <h2 class="font-playfair text-4xl font-bold mb-4">Don't Miss Out!</h2>
-            <p class="text-xl mb-8 text-gray-200">Spots are limited - join our VIP list today and be among the first to experience luxury medical aesthetics.</p>
-            <button onclick="scrollToForm()" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold px-8 py-4 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
-                Reserve My Spot Now 🎯
-            </button>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
-        <div class="container mx-auto px-6">
-            <div class="text-center">
-                <h3 class="font-playfair text-2xl font-bold mb-4">Boca Med Spa</h3>
-                <p class="text-gray-400 mb-4">📍 123 Downtown Avenue, Suite 200<br>Opening Spring 2024</p>
-                
-                <div class="flex justify-center space-x-6 mb-6">
-                    <a href="#" class="text-gray-400 hover:text-white transition-colors flex items-center">
-                        <svg class="w-5 h-5 mr-2 stroke-current fill-none" viewBox="0 0 24 24">
-                            <path d="M18 2H15C12.79 2 11 3.79 11 6V9H8V13H11V22H15V13H18L19 9H15V6C15 5.45 15.45 5 16 5H19V2H18Z"/>
-                        </svg>
-                        Facebook
-                    </a>
-                    <a href="#" class="text-gray-400 hover:text-white transition-colors flex items-center">
-                        <svg class="w-5 h-5 mr-2 stroke-current fill-none" viewBox="0 0 24 24">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                        </svg>
-                        Instagram
-                    </a>
-                    <a href="#" class="text-gray-400 hover:text-white transition-colors flex items-center">
-                        <svg class="w-5 h-5 mr-2 fill-current" viewBox="0 0 24 24">
-                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-                        </svg>
-                        TikTok
-                    </a>
-                </div>
-                
-                <p class="text-sm text-gray-500">
-                    * Individual results may vary. Consult with our medical professionals for personalized treatment plans.
-                </p>
+          <!-- Slide: RF Microneedling & Fat Dissolving -->
+          <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="RF Microneedling">
+            <img src="./services/1.jpg" alt="RF Microneedling and Fat Dissolving" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <div class="text-base font-semibold tracking-tight">Skin Tightening & Contouring</div>
+              <ul class="mt-1 text-sm/relaxed opacity-95">
+                <li>RF Microneedling</li>
+                <li>Non-surgical Fat Dissolving Injections</li>
+              </ul>
             </div>
-        </div>
-    </footer>
+          </article>
 
-    <script>
-        // Countdown Timer
-        function updateCountdown() {
-            const openingDate = new Date();
-            openingDate.setDate(openingDate.getDate() + 30); // 30 days from now
-            
-            const now = new Date().getTime();
-            const distance = openingDate.getTime() - now;
-            
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-            
-            document.getElementById('days').textContent = days;
-            document.getElementById('hours').textContent = hours;
-            document.getElementById('minutes').textContent = minutes;
-            document.getElementById('seconds').textContent = seconds;
+          <!-- Slide: Skin Rejuvenation & Repair -->
+          <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Skin Rejuvenation & Repair">
+            <img src="./services/2.jpg" alt="Skin Rejuvenation and Repair" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <div class="text-base font-semibold tracking-tight">Skin Rejuvenation & Repair</div>
+              <ul class="mt-1 text-sm/relaxed opacity-95">
+                <li>Chemical Peels, IPL, and Microneedling</li>
+                <li>PRP Treatments (face and hair restoration)</li>
+                <!-- <li>Custom Medical-Grade Facials and Whitening/Bleaching</li> -->
+              </ul>
+            </div>
+          </article>
+
+          <!-- Slide: Diagnostic & Personalized Care -->
+          <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Diagnostic & Personalized Care">
+            <img src="./services/5.jpg" alt="Diagnostic and Personalized Care" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <div class="text-base font-semibold tracking-tight">Diagnostic & Personalized Care</div>
+              <ul class="mt-1 text-sm/relaxed opacity-95">
+                <li>Skin Analysis Tools</li>
+                <li>Tailored Treatment Planning</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Slide: Injectables -->
+          <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Injectables">
+            <img src="./services/4.jpg" alt="Injectables" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <div class="text-base font-semibold tracking-tight">Injectables</div>
+              <ul class="mt-1 text-sm/relaxed opacity-95">
+                <li>Toxins and Dermal Fillers</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Controls -->
+        <button type="button" class="lux-nav prev" data-target="#treatmentsCarousel" data-dir="-1" aria-label="Previous">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" class="lux-nav next" data-target="#treatmentsCarousel" data-dir="1" aria-label="Next">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <!-- Dots -->
+        <div class="lux-dots mt-8 flex items-center justify-center gap-2" id="treatmentsDots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION AND LIFESTYLE -->
+  <section id="location" class="anchor-section py-16 md:py-24 bg-white">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center reveal-up">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold">Luxury meets convenience</h2>
+          <p class="mt-3 text-slate-600">In the heart of Summerlin - Las Vegas near premium shopping and dining. Easy access for clients from Summerlin, Henderson, and Downtown Las Vegas.</p>
+          <ul class="mt-6 space-y-3 text-slate-700">
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-300"></span> Private parking and discreet entry</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-300"></span> Extended hours by appointment</li>
+            <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-300"></span> Launch week concierge perks</li>
+          </ul>
+          <div class="mt-6 rounded-2xl border border-brand bg-brand-50 p-4 text-sm text-slate-700 soft-shadow">
+            <div class="font-semibold">Address</div>
+            <div>750 S Rampart Blvd Ste 4, Las Vegas, NV 89145</div>
+          </div>
+        </div>
+        <div class="rounded-3xl border border-brand overflow-hidden soft-shadow">
+          <div class="aspect-[4/3] bg-[url('./misc/7.jpg')] bg-cover bg-center"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF AND FOUNDER -->
+  <section class="py-20 md:py-32 bg-brand-50">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <!-- Luxe testimonials -->
+        <div class="lg:col-span-2 reveal-up">
+          <div class="flex items-baseline justify-between gap-6">
+            <div>
+              <h2 class="text-3xl md:text-4xl font-bold">Early buzz</h2>
+              <p class="mt-2 text-slate-600">Notes from editors and early supporters.</p>
+            </div>
+          </div>
+
+          <div id="buzz" class="mt-8 lux-t rounded-3xl border border-brand bg-white/80 backdrop-blur p-7 soft-shadow">
+            <div class="lux-t-viewport">
+              <!-- item 1 -->
+              <figure class="lux-t-item is-active">
+                <div class="flex items-start gap-4">
+                  <span class="lux-t-mark" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6.17C5.31 7.72 4 10.02 4 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75L7.17 6.17zm9.66 0C15 7.72 13.7 10.02 13.7 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75l-1.42-.03z"/></svg>
+                  </span>
+                  <blockquote class="lux-t-quote text-slate-800">“If the execution matches the vision, this will set a new luxury benchmark in Summerlin.”</blockquote>
+                </div>
+                <figcaption class="mt-5 flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=400&auto=format&fit=crop" alt="Editor headshot" class="h-10 w-10 rounded-full object-cover" loading="lazy" />
+                  <div>
+                    <div class="font-medium">Local wellness editor</div>
+                    <div class="text-sm text-slate-500">Lifestyle & Health Weekly</div>
+                  </div>
+                </figcaption>
+              </figure>
+              <!-- item 2 -->
+              <figure class="lux-t-item">
+                <div class="flex items-start gap-4">
+                  <span class="lux-t-mark" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6.17C5.31 7.72 4 10.02 4 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75L7.17 6.17zm9.66 0C15 7.72 13.7 10.02 13.7 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75l-1.42-.03z"/></svg>
+                  </span>
+                  <blockquote class="lux-t-quote text-slate-800">“Beautifully curated space with a clear focus on natural results - exactly what the market wants.”</blockquote>
+                </div>
+                <figcaption class="mt-5 flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" alt="Blogger headshot" class="h-10 w-10 rounded-full object-cover" loading="lazy" />
+                  <div>
+                    <div class="font-medium">Lifestyle blogger</div>
+                    <div class="text-sm text-slate-500">The Style Circuit</div>
+                  </div>
+                </figcaption>
+              </figure>
+              <!-- item 3 -->
+              <figure class="lux-t-item">
+                <div class="flex items-start gap-4">
+                  <span class="lux-t-mark" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6.17C5.31 7.72 4 10.02 4 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75L7.17 6.17zm9.66 0C15 7.72 13.7 10.02 13.7 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75l-1.42-.03z"/></svg>
+                  </span>
+                  <blockquote class="lux-t-quote text-slate-800">“Concierge-level approach and a team with serious credentials. Put me on the VIP list.”</blockquote>
+                </div>
+                <figcaption class="mt-5 flex items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=400&auto=format&fit=crop" alt="Client headshot" class="h-10 w-10 rounded-full object-cover" loading="lazy" />
+                  <div>
+                    <div class="font-medium">Local resident</div>
+                    <div class="text-sm text-slate-500">Summerlin</div>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="lux-t-dots mt-6 flex items-center justify-center gap-2" aria-hidden="true"></div>
+          </div>
+
+          <!-- Press ribbon -->
+          <div class="mt-8 flex items-center gap-6 text-slate-400 text-sm opacity-90">
+            <img style="width:100px; height:auto;" src="./meg-logo/MYVEGAS-BLUE-TRANSPARENT-2-1024x210-1.png"/>
+            <img style="width:100px; height:auto;" src="./meg-logo/img_logo.png" alt="Press outlet 2" class="h-7 w-auto" loading="lazy"/>
+            <img style="width:100px; height:auto;" src="./meg-logo/RV-LOGO.png" alt="Press outlet 3" class="h-7 w-auto" loading="lazy"/>
+          </div>
+        </div>
+
+        <!-- Founder card -->
+        <div class="rounded-3xl border border-brand p-7 soft-shadow bg-white reveal-up">
+          <div class="h-48 rounded-2xl bg-[url('./misc/8.jpg')] bg-cover bg-center"></div>
+          <h3 class="mt-4 text-xl font-semibold">Meet the Staff</h3>
+          <p class="mt-2 text-sm text-slate-600"> [Name] brings a wealth of experience in aesthetics and patient care. With a background in injectables, she is dedicated to helping clients look and feel their best.</p>
+          <div class="mt-4 flex gap-2">
+            <span class="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-slate-700">Board certified</span>
+            <span class="inline-flex items-center rounded-full bg-brand-200 px-3 py-1 text-xs font-medium text-slate-700">10+ years</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP ACCESS FORM -->
+  <section id="vip" class="anchor-section reveal-up py-16 md:py-24 bg-white">
+    <div class="mx-auto max-w-5xl px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 items-center">
+        <div class="lg:col-span-3">
+          <h2 class="text-3xl md:text-4xl font-bold">Join the VIP list</h2>
+          <p class="mt-3 text-slate-600">Get first access to appointments and launch week perks. No spam, only useful updates.</p>
+          <form class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Full name" type="text" />
+            <input class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Email address" type="email" />
+            <input class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)] md:col-span-2" placeholder="Phone (optional)" type="tel" />
+            <button type="button" class="rounded-2xl px-6 py-3 font-semibold text-white btn-primary soft-shadow md:col-span-2">Reserve my spot</button>
+            <p class="text-xs text-slate-500 md:col-span-2">By joining you agree to simple updates and privacy friendly terms.</p>
+          </form>
+        </div>
+        <div class="lg:col-span-2">
+          <div class="rounded-3xl border border-brand p-6 soft-shadow bg-brand-50">
+            <h3 class="text-lg font-semibold">VIP perks</h3>
+            <ul class="mt-4 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-300"></span> Priority scheduling</li>
+              <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-300"></span> Launch week invitations</li>
+              <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-300"></span> Exclusive first look pricing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="anchor-section py-16 md:py-24 bg-brand-50">
+    <div class="mx-auto max-w-5xl px-4">
+      <h2 class="text-3xl md:text-4xl font-bold">FAQ</h2>
+      <div class="mt-8 reveal-up divide-y divide-[var(--brand-200)] border border-brand rounded-3xl overflow-hidden bg-white">
+        <details class="p-6 group open:bg-white">
+          <summary class="cursor-pointer font-medium">When is the opening</summary>
+          <p class="mt-2 text-slate-600">Target month goes here. Add a countdown above for clarity.</p>
+        </details>
+        <details class="p-6 group open:bg-white">
+          <summary class="cursor-pointer font-medium">What treatments will be offered</summary>
+          <p class="mt-2 text-slate-600">Injectables, skin rejuvenation, body contouring, wellness boosters, and more at launch.</p>
+        </details>
+        <details class="p-6 group open:bg-white">
+          <summary class="cursor-pointer font-medium">Do you offer consultations</summary>
+          <p class="mt-2 text-slate-600">Yes. VIP members get first access to complimentary consultations.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 bg-white border-t border-brand">
+    <div class="mx-auto max-w-7xl px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="text-sm text-slate-500">© <span id="year"></span> Boca Med Spa. All rights reserved.</p>
+      <div class="flex items-center gap-6 text-sm">
+        <a href="#" class="link-brand">Privacy</a>
+        <a href="#" class="link-brand">Terms</a>
+        <a href="#vip" class="inline-flex items-center rounded-full px-4 py-2 font-medium text-white btn-primary">Join VIP</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile FAB: Book consult -->
+  <a href="#vip" id="fabBook" class="fixed md:hidden bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full px-5 py-3 text-white btn-primary soft-shadow" aria-label="Book consult">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2z"/></svg>
+    <span>Book consult</span>
+  </a>
+
+  <!-- Minimal JS for countdown, year, menu, reveal-on-scroll, luxury carousel, and smooth offset scrolling -->
+  <script>
+    // Countdown
+    const target = new Date();
+    target.setMonth(target.getMonth() + 1);
+    const dd = document.getElementById('dd');
+    const hh = document.getElementById('hh');
+    const mm = document.getElementById('mm');
+    const ss = document.getElementById('ss');
+    function tick() {
+      const now = new Date().getTime();
+      const distance = target.getTime() - now;
+      if (distance <= 0) return;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      if (dd) dd.textContent = String(days).padStart(2, '0');
+      if (hh) hh.textContent = String(hours).padStart(2, '0');
+      if (mm) mm.textContent = String(minutes).padStart(2, '0');
+      if (ss) ss.textContent = String(seconds).padStart(2, '0');
+    }
+    setInterval(tick, 1000); tick();
+
+    // Year
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('#mobileMenu [data-close-menu]').forEach((el) => {
+        el.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Reveal on scroll (fade-up)
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          }
         }
-        
-        // Update countdown every second
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-        
-        // Smooth scroll to form
-        function scrollToForm() {
-            document.getElementById('vip-form').scrollIntoView({ 
-                behavior: 'smooth' 
-            });
+      }, { threshold: 0.16, rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('.reveal-up').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal-up').forEach(el => el.classList.add('is-visible'));
+    }
+
+    // Smooth scroll with header offset for all in-page anchors
+    function headerHeight(){ const h = document.getElementById('siteHeader'); return h ? h.offsetHeight : 0; }
+    function smoothTo(hash){
+      const target = document.querySelector(hash);
+      if (!target) return;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 8;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+    document.querySelectorAll('a[href^="#"]').forEach((a)=>{
+      const href = a.getAttribute('href');
+      if (!href || href === '#' || href === '#0') return;
+      a.addEventListener('click', (e)=>{
+        const hash = a.getAttribute('href');
+        if (!hash || hash.length <= 1) return;
+        e.preventDefault();
+        // Close mobile menu if open
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')){
+          mobileMenu.classList.add('hidden');
+          menuBtn && menuBtn.setAttribute('aria-expanded', 'false');
         }
-        
-        // Form submission
-        function handleSubmit(event) {
-            event.preventDefault();
-            
-            // Show success message
-            const form = event.target;
-            const successMessage = document.createElement('div');
-            successMessage.className = 'bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-xl mt-4 text-center';
-            successMessage.innerHTML = '🎉 Welcome to the VIP list! Check your email for exclusive offers.';
-            
-            form.appendChild(successMessage);
-            form.reset();
-            
-            // Remove success message after 5 seconds
-            setTimeout(() => {
-                successMessage.remove();
-            }, 5000);
+        smoothTo(hash);
+      });
+    });
+
+    // Luxury carousel logic
+    function initLuxCarousel(root){
+      const track = root.querySelector('.lux-track');
+      const slides = Array.from(root.querySelectorAll('.lux-slide'));
+      const dotsWrap = root.querySelector('#treatmentsDots');
+      let raf = null, activeIndex = 0, autoplayId = null, isHover = false;
+
+      if (dotsWrap) {
+        dotsWrap.innerHTML = slides.map((_,i)=>`<button class="lux-dot" data-idx="${i}" aria-label="Go to slide ${i+1}"></button>`).join('');
+        dotsWrap.addEventListener('click', (e)=>{
+          const b = e.target.closest('.lux-dot');
+          if(!b) return; scrollToIndex(+b.dataset.idx);
+        });
+      }
+
+      function updateActive(){
+        const mid = track.scrollLeft + track.clientWidth/2;
+        let best = 0, bestDist = Infinity;
+        slides.forEach((s,i)=>{
+          const cx = s.offsetLeft + s.offsetWidth/2;
+          const d = Math.abs(cx - mid);
+          if (d < bestDist){ bestDist = d; best = i; }
+        });
+        if (best !== activeIndex){ activeIndex = best; reflect(); }
+      }
+
+      function reflect(){
+        slides.forEach((s,i)=> s.setAttribute('aria-current', i===activeIndex ? 'true' : 'false'));
+        if (dotsWrap){
+          dotsWrap.querySelectorAll('.lux-dot').forEach((d,i)=>{
+            d.classList.toggle('is-active', i===activeIndex);
+          });
         }
-    </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97306b10e4833d7c',t:'MTc1NTg0NTI0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+      }
+
+      function scrollToIndex(i){
+        i = Math.max(0, Math.min(i, slides.length-1));
+        const s = slides[i];
+        const left = s.offsetLeft - (track.clientWidth - s.offsetWidth)/2;
+        track.scrollTo({ left, behavior: 'smooth' });
+      }
+
+      root.querySelectorAll('.lux-nav').forEach(btn=>{
+        const dir = parseInt(btn.getAttribute('data-dir') || '1', 10);
+        btn.addEventListener('click', ()=> scrollToIndex(activeIndex + dir));
+      });
+
+      track.addEventListener('scroll', ()=>{
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(updateActive);
+      }, { passive: true });
+      updateActive();
+
+      function play(){ if (autoplayId) return; autoplayId = setInterval(()=> scrollToIndex(activeIndex + 1), 5000); }
+      function stop(){ clearInterval(autoplayId); autoplayId = null; }
+      root.addEventListener('mouseenter', ()=>{ isHover = true; stop(); });
+      root.addEventListener('mouseleave', ()=>{ isHover = false; play(); });
+      track.addEventListener('focusin', stop);
+      track.addEventListener('focusout', ()=>{ if(!isHover) play(); });
+      document.addEventListener('visibilitychange', ()=> document.hidden ? stop() : play());
+      play();
+
+      track.addEventListener('keydown', (e)=>{
+        if (e.key === 'ArrowRight') { e.preventDefault(); scrollToIndex(activeIndex+1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToIndex(activeIndex-1); }
+      });
+    }
+
+    const tc = document.getElementById('treatmentsCarousel');
+    if (tc) initLuxCarousel(tc);
+
+    // Testimonials - fade slider
+    function initTestimonials(root){
+      const items = Array.from(root.querySelectorAll('.lux-t-item'));
+      const dotsWrap = root.querySelector('.lux-t-dots');
+      let idx = 0, timer = null, isHover = false;
+      function render(){
+        items.forEach((el,i)=> el.classList.toggle('is-active', i===idx));
+        if (dotsWrap) dotsWrap.querySelectorAll('.lux-dot').forEach((d,i)=> d.classList.toggle('is-active', i===idx));
+      }
+      function go(i){ idx = (i + items.length) % items.length; render(); }
+      if (dotsWrap){
+        dotsWrap.innerHTML = items.map((_,i)=>`<button class="lux-dot" aria-label="Show testimonial ${i+1}" data-i="${i}"></button>`).join('');
+        dotsWrap.addEventListener('click', (e)=>{ const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+      }
+      function play(){ if (timer) return; timer = setInterval(()=> go(idx+1), 6000); }
+      function stop(){ clearInterval(timer); timer = null; }
+      root.addEventListener('mouseenter', ()=>{ isHover = true; stop(); });
+      root.addEventListener('mouseleave', ()=>{ isHover = false; play(); });
+      document.addEventListener('visibilitychange', ()=> document.hidden ? stop() : (!isHover && play()));
+      render(); play();
+    }
+    const buzz = document.getElementById('buzz');
+    if (buzz) initTestimonials(buzz);
+  </script>
+</body>
 </html>
