@@ -4,135 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Boca Med Spa - Coming Soon</title>
+
+  <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    html, body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
-    /* Brand palette from kit */
-    :root{
-      --brand-50:#f6f2ec; /* ivory */
-      --brand-200:#dccfbe; /* sand */
-      --brand-300:#bab0a0; /* taupe gray */
-      --brand-400:#bbae9c; /* warm taupe (light) */
-      --brand-500:#ae9c86; /* warm taupe (primary) */
-    }
-    html { scroll-behavior: smooth; }
-    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.6); }
-    .grad { background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(221, 207, 190, 0.45), transparent),
-      radial-gradient(900px 500px at -10% 20%, rgba(186, 176, 160, 0.35), transparent),
-      linear-gradient(180deg, var(--brand-50), #ffffff 40%, var(--brand-50)); }
-    .soft-shadow { box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
-    /* Utilities */
-    .btn-primary{ background: var(--brand-500); color:#fff; }
-    .btn-primary:hover{ background: var(--brand-400); }
-    .btn-outline{ border-color: var(--brand-300); }
-    .btn-outline:hover{ border-color: var(--brand-400); }
-    .link-brand:hover{ color: var(--brand-500); }
-    .pill-brand{ background: rgba(246,242,236,0.9); }
-    .chip{ background: rgba(219,207,190,0.25); color: #4b5563; }
-    .border-brand{ border-color: var(--brand-200); }
-    .bg-brand-50{ background: var(--brand-50); }
-    .bg-brand-200{ background: var(--brand-200); }
-    .bg-brand-300{ background: var(--brand-300); }
-    .bg-brand-400{ background: var(--brand-400); }
-    .bg-brand-500{ background: var(--brand-500); }
 
-    /* Smooth scroll offset for sticky header */
-    .anchor-section { scroll-margin-top: 92px; }
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="style.css" />
 
-    /* Hide mobile scrollbars in sliders */
-    .no-scrollbar::-webkit-scrollbar{ display: none; }
-    .no-scrollbar{ -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Fade up animation */
-    @media (prefers-reduced-motion: no-preference){
-      .reveal-up{ opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-      .reveal-up.is-visible{ opacity:1; transform: none; }
-    }
-
-    /* Luxury carousel styles */
-    .lux-carousel{ position: relative; }
-    .lux-track{ scroll-snap-type: x mandatory; }
-    .lux-slide{ transform: scale(.965); opacity:.88; transition: transform .6s ease, box-shadow .6s ease, opacity .6s ease; }
-    .lux-slide[aria-current="true"]{ transform: scale(1); opacity:1; box-shadow: 0 24px 48px rgba(0,0,0,.08); }
-    .lux-nav{ position:absolute; top:50%; transform:translateY(-50%); height:48px; width:48px; border-radius:9999px; background:#fff; border:1px solid var(--brand-200); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,.08); }
-    .lux-nav:hover{ background:var(--brand-50); }
-    .lux-nav.prev{ left:8px; }
-    .lux-nav.next{ right:8px; }
-    .lux-dots .lux-dot{ height:8px; width:8px; border-radius:9999px; background: var(--brand-200); opacity:.7; transition: opacity .3s ease, transform .3s ease; }
-    .lux-dots .lux-dot.is-active{ background: var(--brand-500); opacity:1; transform: scale(1.1); }
-
-    /* Responsive slide widths for peek effect */
-    .lux-slide{ min-width:84%; }
-    @media (min-width:768px){ .lux-slide{ min-width:60%; } }
-    @media (min-width:1024px){ .lux-slide{ min-width:32%; } }
-  /* --- Padding upgrade (drop-in) --- */
-    :root{
-      --section-pad: 5rem;      /* mobile */
-      --section-pad-md: 8rem;   /* md+ */
-    }
-    /* Sections */
-    section#why,
-    section#treatments,
-    section#location,
-    section#vip,
-    section#faq{
-      padding-top: var(--section-pad) !important;
-      padding-bottom: var(--section-pad) !important;
-    }
-    @media (min-width:768px){
-      section#why,
-      section#treatments,
-      section#location,
-      section#vip,
-      section#faq{
-        padding-top: var(--section-pad-md) !important;
-        padding-bottom: var(--section-pad-md) !important;
-      }
-    }
-    /* Hero block spacing */
-    section.grad .mx-auto{
-      padding-top: 8rem !important;
-      padding-bottom: 11rem !important;
-    }
-    /* Site gutters - wider side padding on containers */
-    .mx-auto.max-w-7xl,
-    .mx-auto.max-w-5xl{
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
-    }
-    @media (min-width:768px){
-      .mx-auto.max-w-7xl,
-      .mx-auto.max-w-5xl{
-        padding-left: 2rem;
-        padding-right: 2rem;
-      }
-    }
-    /* Card padding - soft bump */
-    .rounded-3xl.border{ padding: 1.75rem !important; }
-    /* Anchor offset - slightly larger for the taller header */
-    .anchor-section{ scroll-margin-top: 108px !important; }
-  /* Treatments carousel extra spacing */
-    #treatmentsCarousel .lux-dots{ margin-bottom: 2.5rem; }
-    @media (min-width:768px){ #treatmentsCarousel .lux-dots{ margin-bottom: 3.5rem; } }
-  /* Treatments slides fill the card */
-    .lux-slide{ position: relative; aspect-ratio: 4 / 3; }
-    @media (min-width:768px){ .lux-slide{ aspect-ratio: 16 / 10; } }
-    .lux-slide img.media{ display:block; }
-  /* Early buzz - luxe testimonials */
-    .lux-t{ position: relative; }
-    .lux-t-viewport{ position: relative; min-height: 260px; }
-    .lux-t-item{ position:absolute; inset:0; opacity:0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
-    .lux-t-item.is-active{ position:relative; opacity:1; transform:none; }
-    .lux-t-quote{ font-size: clamp(1.125rem, 1vw + 1rem, 1.375rem); line-height: 1.6; }
-    .lux-t-mark{ height: 28px; width: 28px; border-radius: 9999px; background: var(--brand-50); border: 1px solid var(--brand-200); display:flex; align-items:center; justify-content:center; }
-    .lux-t-mark svg{ width: 14px; height: 14px; opacity:.7; }
-    .lux-t-dots .lux-dot{ height:8px; width:8px; border-radius:9999px; background: var(--brand-200); opacity:.7; transition: opacity .3s ease, transform .3s ease; }
-    .lux-t-dots .lux-dot.is-active{ background: var(--brand-500); opacity:1; transform: scale(1.1); }
-  </style>
   <!-- Schema Markup -->
   <script type="application/ld+json">
   {
@@ -243,18 +126,21 @@
     }
   }
   </script>
+
+  <!-- App JS -->
+  <script src="app.js" defer></script>
 </head>
 <body class="text-slate-800 bg-brand-50">
-  <div id="top"></div>
+  <div id="boca-landing">
+
   <!-- Sticky top bar with CTA -->
   <div id="siteHeader" class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-brand">
     <div class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
-      <!-- Logo + brand -->
       <a href="#top" class="flex items-center gap-3">
         <img style="width:120px; height:auto;" src="./logo.png" alt="Boca Med Spa" class="h-8 w-auto" />
         <span class="sr-only">Boca Med Spa</span>
       </a>
-      <!-- Desktop nav -->
+
       <nav id="primaryNav" class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
         <a href="#treatments" class="link-brand">Treatments</a>
         <a href="#location" class="link-brand">Location</a>
@@ -262,11 +148,14 @@
         <a href="#faq" class="link-brand">FAQ</a>
         <a href="#vip" class="inline-flex items-center rounded-full px-4 py-2 font-medium text-white btn-primary soft-shadow">Join VIP List</a>
       </nav>
-      <!-- Mobile menu button -->
+
       <button id="menuBtn" class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl border border-brand bg-white soft-shadow" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
       </button>
     </div>
+
     <!-- Mobile panel -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-brand bg-white/95 backdrop-blur">
       <div class="mx-auto max-w-7xl px-4 py-4 flex flex-col gap-4 text-sm">
@@ -332,22 +221,18 @@
 
       <div class="mt-10 hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="group rounded-3xl border border-brand p-6 hover:border-brand hover:shadow-xl transition-all">
-          <!-- <img class="h-16 w-16 rounded-2xl object-cover mb-4" src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" alt="Serene spa scene" loading="lazy" /> -->
           <h3 class="font-semibold">Anti aging expertise</h3>
           <p class="mt-2 text-sm text-slate-600">Advanced protocols for smooth, lifted, and refreshed results.</p>
         </div>
         <div class="group rounded-3xl border border-brand p-6 hover:border-brand hover:shadow-xl transition-all">
-          <!-- <img class="h-16 w-16 rounded-2xl object-cover mb-4" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop" alt="Natural skincare closeup" loading="lazy" /> -->
           <h3 class="font-semibold">Natural look focus</h3>
           <p class="mt-2 text-sm text-slate-600">Refine without overfilling using subtle, customized plans.</p>
         </div>
         <div class="group rounded-3xl border border-brand p-6 hover:border-brand hover:shadow-xl transition-all">
-          <!-- <img class="h-16 w-16 rounded-2xl object-cover mb-4" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop" alt="Luxury bath texture" loading="lazy" /> -->
           <h3 class="font-semibold">Luxury experience</h3>
           <p class="mt-2 text-sm text-slate-600">Quiet rooms, soft lighting, and a concierge approach end to end.</p>
         </div>
         <div class="group rounded-3xl border border-brand p-6 hover:border-brand hover:shadow-xl transition-all">
-          <!-- <img class="h-16 w-16 rounded-2xl object-cover mb-4" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop" alt="Clinic surface detail" loading="lazy" /> -->
           <h3 class="font-semibold">Trusted team</h3>
           <p class="mt-2 text-sm text-slate-600">Experienced providers recognized across Las Vegas.</p>
         </div>
@@ -367,12 +252,10 @@
       </div>
 
       <div class="mt-10 relative reveal-up lux-carousel" id="treatmentsCarousel" aria-label="Treatments carousel">
-        <!-- Edge fades -->
         <div class="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[var(--brand-50)] via-[var(--brand-50)]/80 to-transparent z-10"></div>
         <div class="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[var(--brand-50)] via-[var(--brand-50)]/80 to-transparent z-10"></div>
 
         <div class="lux-track flex gap-6 overflow-x-auto no-scrollbar px-1 snap-x snap-mandatory" tabindex="0" role="group">
-          <!-- Slide: Wellness & Weight Management -->
           <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Wellness & Weight Management">
             <img src="./services/2.jpg" alt="Wellness and Weight Management" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
@@ -380,12 +263,10 @@
               <div class="text-base font-semibold tracking-tight">Wellness & Weight Management</div>
               <ul class="mt-1 text-sm/relaxed opacity-95">
                 <li>GLP-1 Weight Loss Injections & IV Therapy (NAD+)</li>
-                
               </ul>
             </div>
           </article>
 
-          <!-- Slide: Laser Hair Removal -->
           <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Laser Hair Removal">
             <img src="./services/6.jpg" alt="Laser Hair Removal" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
@@ -397,7 +278,6 @@
             </div>
           </article>
 
-          <!-- Slide: RF Microneedling & Fat Dissolving -->
           <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="RF Microneedling">
             <img src="./services/1.jpg" alt="RF Microneedling and Fat Dissolving" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
@@ -410,7 +290,6 @@
             </div>
           </article>
 
-          <!-- Slide: Skin Rejuvenation & Repair -->
           <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Skin Rejuvenation & Repair">
             <img src="./services/2.jpg" alt="Skin Rejuvenation and Repair" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
@@ -419,25 +298,10 @@
               <ul class="mt-1 text-sm/relaxed opacity-95">
                 <li>Chemical Peels, IPL, and Microneedling</li>
                 <li>PRP Treatments (face and hair restoration)</li>
-                <!-- <li>Custom Medical-Grade Facials and Whitening/Bleaching</li> -->
               </ul>
             </div>
           </article>
 
-          <!-- Slide: Diagnostic & Personalized Care -->
-          <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Diagnostic & Personalized Care">
-            <img src="./services/5.jpg" alt="Diagnostic and Personalized Care" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
-            <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
-              <div class="text-base font-semibold tracking-tight">Diagnostic & Personalized Care</div>
-              <ul class="mt-1 text-sm/relaxed opacity-95">
-                <li>Skin Analysis Tools</li>
-                <li>Tailored Treatment Planning</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Slide: Injectables -->
           <article class="lux-slide snap-center shrink-0 relative overflow-hidden rounded-3xl soft-shadow border border-brand" data-label="Injectables">
             <img src="./services/4.jpg" alt="Injectables" class="media absolute inset-0 w-full h-full object-cover" loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/40 to-transparent"></div>
@@ -452,10 +316,14 @@
 
         <!-- Controls -->
         <button type="button" class="lux-nav prev" data-target="#treatmentsCarousel" data-dir="-1" aria-label="Previous">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
         </button>
         <button type="button" class="lux-nav next" data-target="#treatmentsCarousel" data-dir="1" aria-label="Next">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
         </button>
 
         <!-- Dots -->
@@ -523,7 +391,7 @@
               <figure class="lux-t-item">
                 <div class="flex items-start gap-4">
                   <span class="lux-t-mark" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6.17C5.31 7.72 4 10.02 4 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75L7.17 6.17zm9.66 0C15 7.72 13.7 10.02 13.7 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75l-1.42-.03z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6.17C5.31 7.72 4 10.02 4 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75l-1.42-.03z"/></svg>
                   </span>
                   <blockquote class="lux-t-quote text-slate-800">“Beautifully curated space with a clear focus on natural results - exactly what the market wants.”</blockquote>
                 </div>
@@ -539,7 +407,7 @@
               <figure class="lux-t-item">
                 <div class="flex items-start gap-4">
                   <span class="lux-t-mark" aria-hidden="true">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6.17C5.31 7.72 4 10.02 4 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75L7.17 6.17zm9.66 0C15 7.72 13.7 10.02 13.7 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75l-1.42-.03z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6.17C5.31 7.72 4 10.02 4 12.6c0 2.37 1.6 4.02 3.78 4.02 2.13 0 3.72-1.65 3.72-3.93 0-2.16-1.56-3.84-3.66-3.84-.34 0-.66.03-.96.09.33-1.48 1.2-2.67 2.67-3.75l-1.42-.03z"/></svg>
                   </span>
                   <blockquote class="lux-t-quote text-slate-800">“Concierge-level approach and a team with serious credentials. Put me on the VIP list.”</blockquote>
                 </div>
@@ -584,6 +452,16 @@
         <div class="lg:col-span-3">
           <h2 class="text-3xl md:text-4xl font-bold">Join the VIP list</h2>
           <p class="mt-3 text-slate-600">Get first access to appointments and launch week perks. No spam, only useful updates.</p>
+<!-- Time-based launch progress -->
+<div class="mt-5" aria-label="Launch progress">
+  <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div id="launchProgressFill" class="progress-fill"></div>
+  </div>
+  <div class="mt-2 flex items-center justify-between text-sm text-slate-600">
+    <span id="launchProgressLabel">Launch capacity 0% filled</span>
+    <span id="spotsLeftLabel" class="text-slate-700 font-medium">Founding spots left: <span id="spotsLeft">—</span></span>
+  </div>
+</div>
           <form class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
             <input class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Full name" type="text" />
             <input class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Email address" type="email" />
@@ -600,6 +478,13 @@
               <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-300"></span> Launch week invitations</li>
               <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-300"></span> Exclusive first look pricing</li>
             </ul>
+                    <!-- Add inside the VIP perks card, under the <ul> -->
+<div class="mt-5 flex items-center justify-between gap-3">
+  <span class="text-sm text-slate-700">Sign up to Boca Blueprint</span>
+  <button id="openBlueprintBtn" type="button" class="inline-flex items-center rounded-2xl px-4 py-2 font-semibold text-white btn-primary soft-shadow">
+    Blueprint
+  </button>
+</div>
           </div>
         </div>
       </div>
@@ -641,188 +526,129 @@
 
   <!-- Mobile FAB: Book consult -->
   <a href="#vip" id="fabBook" class="fixed md:hidden bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full px-5 py-3 text-white btn-primary soft-shadow" aria-label="Book consult">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2z"/>
+    </svg>
     <span>Book consult</span>
   </a>
 
-  <!-- Minimal JS for countdown, year, menu, reveal-on-scroll, luxury carousel, and smooth offset scrolling -->
-  <script>
-    // Countdown
-    const target = new Date();
-    target.setMonth(target.getMonth() + 1);
-    const dd = document.getElementById('dd');
-    const hh = document.getElementById('hh');
-    const mm = document.getElementById('mm');
-    const ss = document.getElementById('ss');
-    function tick() {
-      const now = new Date().getTime();
-      const distance = target.getTime() - now;
-      if (distance <= 0) return;
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-      if (dd) dd.textContent = String(days).padStart(2, '0');
-      if (hh) hh.textContent = String(hours).padStart(2, '0');
-      if (mm) mm.textContent = String(minutes).padStart(2, '0');
-      if (ss) ss.textContent = String(seconds).padStart(2, '0');
-    }
-    setInterval(tick, 1000); tick();
 
-    // Year
-    const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // Mobile menu toggle
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener('click', () => {
-        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
-        menuBtn.setAttribute('aria-expanded', String(!expanded));
-        mobileMenu.classList.toggle('hidden');
-      });
-      document.querySelectorAll('#mobileMenu [data-close-menu]').forEach((el) => {
-        el.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          menuBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
 
-    // Reveal on scroll (fade-up)
-    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible');
-            io.unobserve(e.target);
-          }
-        }
-      }, { threshold: 0.16, rootMargin: '0px 0px -10% 0px' });
-      document.querySelectorAll('.reveal-up').forEach(el => io.observe(el));
-    } else {
-      document.querySelectorAll('.reveal-up').forEach(el => el.classList.add('is-visible'));
-    }
 
-    // Smooth scroll with header offset for all in-page anchors
-    function headerHeight(){ const h = document.getElementById('siteHeader'); return h ? h.offsetHeight : 0; }
-    function smoothTo(hash){
-      const target = document.querySelector(hash);
-      if (!target) return;
-      const y = target.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 8;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-    document.querySelectorAll('a[href^="#"]').forEach((a)=>{
-      const href = a.getAttribute('href');
-      if (!href || href === '#' || href === '#0') return;
-      a.addEventListener('click', (e)=>{
-        const hash = a.getAttribute('href');
-        if (!hash || hash.length <= 1) return;
-        e.preventDefault();
-        // Close mobile menu if open
-        if (mobileMenu && !mobileMenu.classList.contains('hidden')){
-          mobileMenu.classList.add('hidden');
-          menuBtn && menuBtn.setAttribute('aria-expanded', 'false');
-        }
-        smoothTo(hash);
-      });
-    });
+  <!-- Boca Blueprint Modal -->
+<div id="blueprintModal" class="boca-modal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="blueprintTitle">
+  <div class="boca-modal__overlay" data-close-blueprint></div>
 
-    // Luxury carousel logic
-    function initLuxCarousel(root){
-      const track = root.querySelector('.lux-track');
-      const slides = Array.from(root.querySelectorAll('.lux-slide'));
-      const dotsWrap = root.querySelector('#treatmentsDots');
-      let raf = null, activeIndex = 0, autoplayId = null, isHover = false;
+  <div class="boca-modal__panel" role="document">
+    <button class="boca-modal__close" type="button" aria-label="Close" data-close-blueprint>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
 
-      if (dotsWrap) {
-        dotsWrap.innerHTML = slides.map((_,i)=>`<button class="lux-dot" data-idx="${i}" aria-label="Go to slide ${i+1}"></button>`).join('');
-        dotsWrap.addEventListener('click', (e)=>{
-          const b = e.target.closest('.lux-dot');
-          if(!b) return; scrollToIndex(+b.dataset.idx);
-        });
-      }
+    <div class="boca-modal__content">
+      <!-- Intake View -->
+      <div id="blueprintIntake" class="boca-modal__view">
+        <h3 id="blueprintTitle" class="text-2xl font-bold">Boca Blueprint</h3>
+        <p class="mt-2 text-slate-600 text-sm">Short intake so we can prep a custom plan preview for your consult.</p>
 
-      function updateActive(){
-        const mid = track.scrollLeft + track.clientWidth/2;
-        let best = 0, bestDist = Infinity;
-        slides.forEach((s,i)=>{
-          const cx = s.offsetLeft + s.offsetWidth/2;
-          const d = Math.abs(cx - mid);
-          if (d < bestDist){ bestDist = d; best = i; }
-        });
-        if (best !== activeIndex){ activeIndex = best; reflect(); }
-      }
+        <form id="blueprintForm" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="md:col-span-2">
+            <label class="text-sm font-medium text-slate-700">Full name</label>
+            <input required name="name" class="mt-1 rounded-2xl border border-brand px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Your name" type="text" />
+          </div>
 
-      function reflect(){
-        slides.forEach((s,i)=> s.setAttribute('aria-current', i===activeIndex ? 'true' : 'false'));
-        if (dotsWrap){
-          dotsWrap.querySelectorAll('.lux-dot').forEach((d,i)=>{
-            d.classList.toggle('is-active', i===activeIndex);
-          });
-        }
-      }
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <!-- Email -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700" for="bpEmail">Email</label>
+              <input id="bpEmail" name="email" type="email" autocomplete="email"
+                class="mt-1 w-full rounded-2xl border border-brand px-4 py-3 
+                       focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]"
+                placeholder="you@example.com" />
+            </div>
+          
+            <!-- Phone -->
+            <div>
+              <label class="block text-sm font-medium text-slate-700" for="bpPhone">Phone</label>
+              <input id="bpPhone" name="phone" type="tel" autocomplete="tel"
+                class="mt-1 w-full rounded-2xl border border-brand px-4 py-3 
+                       focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]"
+                placeholder="(555) 555-5555" />
+            </div>
+          </div>
+          
 
-      function scrollToIndex(i){
-        i = Math.max(0, Math.min(i, slides.length-1));
-        const s = slides[i];
-        const left = s.offsetLeft - (track.clientWidth - s.offsetWidth)/2;
-        track.scrollTo({ left, behavior: 'smooth' });
-      }
 
-      root.querySelectorAll('.lux-nav').forEach(btn=>{
-        const dir = parseInt(btn.getAttribute('data-dir') || '1', 10);
-        btn.addEventListener('click', ()=> scrollToIndex(activeIndex + dir));
-      });
+          <div class="md:col-span-2">
+            <label class="text-sm font-medium text-slate-700">Primary goal</label>
+            <textarea name="goal" rows="3" class="mt-1 rounded-2xl border border-brand px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Tell us the main outcome you want"></textarea>
+          </div>
 
-      track.addEventListener('scroll', ()=>{
-        if (raf) cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(updateActive);
-      }, { passive: true });
-      updateActive();
+          <div>
+            <label class="text-sm font-medium text-slate-700">Timeline</label>
+            <select name="timeline" class="mt-1 rounded-2xl border border-brand px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]">
+              <option value="asap">ASAP</option>
+              <option value="30">30 days</option>
+              <option value="60">60 days</option>
+              <option value="90">90 days</option>
+            </select>
+          </div>
 
-      function play(){ if (autoplayId) return; autoplayId = setInterval(()=> scrollToIndex(activeIndex + 1), 5000); }
-      function stop(){ clearInterval(autoplayId); autoplayId = null; }
-      root.addEventListener('mouseenter', ()=>{ isHover = true; stop(); });
-      root.addEventListener('mouseleave', ()=>{ isHover = false; play(); });
-      track.addEventListener('focusin', stop);
-      track.addEventListener('focusout', ()=>{ if(!isHover) play(); });
-      document.addEventListener('visibilitychange', ()=> document.hidden ? stop() : play());
-      play();
+          <div>
+            <label class="text-sm font-medium text-slate-700">Preferred contact</label>
+            <select name="contact" class="mt-1 rounded-2xl border border-brand px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]">
+              <option value="text">Text</option>
+              <option value="call">Call</option>
+              <option value="email">Email</option>
+            </select>
+          </div>
 
-      track.addEventListener('keydown', (e)=>{
-        if (e.key === 'ArrowRight') { e.preventDefault(); scrollToIndex(activeIndex+1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToIndex(activeIndex-1); }
-      });
-    }
+          <div class="md:col-span-2">
+            <label class="text-sm font-medium text-slate-700">Skin priorities</label>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <label class="chip px-3 py-1 rounded-full cursor-pointer"><input type="checkbox" name="priorities" value="tone" class="mr-2"> Tone</label>
+              <label class="chip px-3 py-1 rounded-full cursor-pointer"><input type="checkbox" name="priorities" value="texture" class="mr-2"> Texture</label>
+              <label class="chip px-3 py-1 rounded-full cursor-pointer"><input type="checkbox" name="priorities" value="tightening" class="mr-2"> Tightening</label>
+              <label class="chip px-3 py-1 rounded-full cursor-pointer"><input type="checkbox" name="priorities" value="volume" class="mr-2"> Volume</label>
+              <label class="chip px-3 py-1 rounded-full cursor-pointer"><input type="checkbox" name="priorities" value="hair" class="mr-2"> Hair removal</label>
+            </div>
+          </div>
 
-    const tc = document.getElementById('treatmentsCarousel');
-    if (tc) initLuxCarousel(tc);
+          <div class="md:col-span-2 flex items-center justify-between gap-3">
+            <div class="text-xs text-slate-500">We will confirm by your preferred method.</div>
+            <button type="submit" class="rounded-2xl px-6 py-3 font-semibold text-white btn-primary soft-shadow">Save and continue</button>
+          </div>
+        </form>
+      </div>
 
-    // Testimonials - fade slider
-    function initTestimonials(root){
-      const items = Array.from(root.querySelectorAll('.lux-t-item'));
-      const dotsWrap = root.querySelector('.lux-t-dots');
-      let idx = 0, timer = null, isHover = false;
-      function render(){
-        items.forEach((el,i)=> el.classList.toggle('is-active', i===idx));
-        if (dotsWrap) dotsWrap.querySelectorAll('.lux-dot').forEach((d,i)=> d.classList.toggle('is-active', i===idx));
-      }
-      function go(i){ idx = (i + items.length) % items.length; render(); }
-      if (dotsWrap){
-        dotsWrap.innerHTML = items.map((_,i)=>`<button class="lux-dot" aria-label="Show testimonial ${i+1}" data-i="${i}"></button>`).join('');
-        dotsWrap.addEventListener('click', (e)=>{ const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
-      }
-      function play(){ if (timer) return; timer = setInterval(()=> go(idx+1), 6000); }
-      function stop(){ clearInterval(timer); timer = null; }
-      root.addEventListener('mouseenter', ()=>{ isHover = true; stop(); });
-      root.addEventListener('mouseleave', ()=>{ isHover = false; play(); });
-      document.addEventListener('visibilitychange', ()=> document.hidden ? stop() : (!isHover && play()));
-      render(); play();
-    }
-    const buzz = document.getElementById('buzz');
-    if (buzz) initTestimonials(buzz);
-  </script>
+      <!-- Confirmation View -->
+      <div id="blueprintConfirm" class="boca-modal__view hidden">
+        <h3 class="text-2xl font-bold">You are on the list</h3>
+        <p id="confirmMsg" class="mt-2 text-slate-600 text-sm">We will bring a custom plan preview to your consult.</p>
+
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <a id="scheduleLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-2xl px-5 py-3 font-semibold text-white btn-primary soft-shadow">Schedule consult</a>
+          <a id="textLink" href="sms:+15555555555" class="inline-flex items-center justify-center rounded-2xl px-5 py-3 font-semibold border btn-outline">Text concierge</a>
+          <a id="callLink" href="tel:+15555555555" class="inline-flex items-center justify-center rounded-2xl px-5 py-3 font-semibold border btn-outline sm:col-span-2">Call concierge</a>
+        </div>
+
+        <div class="mt-8 rounded-3xl border border-brand p-5 bg-brand-50">
+          <h4 class="font-semibold">Core services</h4>
+          <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-y-2 text-sm text-slate-700">
+            <li>Precision Injectables</li>
+            <li>Radiance Facials</li>
+            <li>Laser Hair Removal</li>
+            <li>Sculpt Tighten</li>
+          </ul>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button type="button" class="rounded-2xl px-5 py-2 font-semibold border btn-outline" data-close-blueprint>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

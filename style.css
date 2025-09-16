@@ -1,0 +1,239 @@
+/* Page scope */
+#boca-landing { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+
+/* Brand vars can stay global. If you want, move them inside the scope too. */
+:root{
+  --brand-50:#f6f2ec;
+  --brand-200:#dccfbe;
+  --brand-300:#bab0a0;
+  --brand-400:#bbae9c;
+  --brand-500:#ae9c86;
+}
+
+/* General */
+html { scroll-behavior: smooth; }
+#boca-landing .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.6); }
+#boca-landing .grad {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(221, 207, 190, 0.45), transparent),
+    radial-gradient(900px 500px at -10% 20%, rgba(186, 176, 160, 0.35), transparent),
+    linear-gradient(180deg, var(--brand-50), #ffffff 40%, var(--brand-50));
+}
+#boca-landing .soft-shadow { box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+
+/* Utilities */
+#boca-landing .btn-primary{ background: var(--brand-500); color:#fff; }
+#boca-landing .btn-primary:hover{ background: var(--brand-400); }
+#boca-landing .btn-outline{ border-color: var(--brand-300); }
+#boca-landing .btn-outline:hover{ border-color: var(--brand-400); }
+#boca-landing .link-brand:hover{ color: var(--brand-500); }
+#boca-landing .pill-brand{ background: rgba(246,242,236,0.9); }
+#boca-landing .chip{ background: rgba(219,207,190,0.25); color: #4b5563; }
+#boca-landing .border-brand{ border-color: var(--brand-200); }
+#boca-landing .bg-brand-50{ background: var(--brand-50); }
+#boca-landing .bg-brand-200{ background: var(--brand-200); }
+#boca-landing .bg-brand-300{ background: var(--brand-300); }
+#boca-landing .bg-brand-400{ background: var(--brand-400); }
+#boca-landing .bg-brand-500{ background: var(--brand-500); }
+
+/* Anchor offset */
+#boca-landing .anchor-section { scroll-margin-top: 92px; }
+
+/* Hide mobile scrollbars */
+#boca-landing .no-scrollbar::-webkit-scrollbar{ display: none; }
+#boca-landing .no-scrollbar{ -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Fade-up */
+@media (prefers-reduced-motion: no-preference){
+  #boca-landing .reveal-up{ opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  #boca-landing .reveal-up.is-visible{ opacity:1; transform: none; }
+}
+
+/* Carousel */
+#boca-landing .lux-carousel{ position: relative; }
+#boca-landing .lux-track{ scroll-snap-type: x mandatory; }
+#boca-landing .lux-slide{ transform: scale(.965); opacity:.88; transition: transform .6s ease, box-shadow .6s ease, opacity .6s ease; }
+#boca-landing .lux-slide[aria-current="true"]{ transform: scale(1); opacity:1; box-shadow: 0 24px 48px rgba(0,0,0,.08); }
+#boca-landing .lux-nav{ position:absolute; top:50%; transform:translateY(-50%); height:48px; width:48px; border-radius:9999px; background:#fff; border:1px solid var(--brand-200); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+#boca-landing .lux-nav:hover{ background:var(--brand-50); }
+#boca-landing .lux-nav.prev{ left:8px; }
+#boca-landing .lux-nav.next{ right:8px; }
+#boca-landing .lux-dots .lux-dot{ height:8px; width:8px; border-radius:9999px; background: var(--brand-200); opacity:.7; transition: opacity .3s ease, transform .3s ease; }
+#boca-landing .lux-dots .lux-dot.is-active{ background: var(--brand-500); opacity:1; transform: scale(1.1); }
+
+/* Responsive slide widths */
+#boca-landing .lux-slide{ min-width:84%; }
+@media (min-width:768px){ #boca-landing .lux-slide{ min-width:60%; } }
+@media (min-width:1024px){ #boca-landing .lux-slide{ min-width:32%; } }
+
+/* Section padding */
+:root{
+  --section-pad: 5rem;
+  --section-pad-md: 8rem;
+}
+#boca-landing section#why,
+#boca-landing section#treatments,
+#boca-landing section#location,
+#boca-landing section#vip,
+#boca-landing section#faq{
+  padding-top: var(--section-pad) !important;
+  padding-bottom: var(--section-pad) !important;
+}
+@media (min-width:768px){
+  #boca-landing section#why,
+  #boca-landing section#treatments,
+  #boca-landing section#location,
+  #boca-landing section#vip,
+  #boca-landing section#faq{
+    padding-top: var(--section-pad-md) !important;
+    padding-bottom: var(--section-pad-md) !important;
+  }
+}
+
+/* Hero spacing */
+#boca-landing section.grad .mx-auto{
+  padding-top: 8rem !important;
+  padding-bottom: 11rem !important;
+}
+
+/* Wider container padding */
+#boca-landing .mx-auto.max-w-7xl,
+#boca-landing .mx-auto.max-w-5xl{
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (min-width:768px){
+  #boca-landing .mx-auto.max-w-7xl,
+  #boca-landing .mx-auto.max-w-5xl{
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Card padding bump */
+#boca-landing .rounded-3xl.border{ padding: 1.75rem !important; }
+
+/* Larger anchor offset */
+#boca-landing .anchor-section{ scroll-margin-top: 108px !important; }
+
+/* Treatments dots spacing */
+#boca-landing #treatmentsCarousel .lux-dots{ margin-bottom: 2.5rem; }
+@media (min-width:768px){ #boca-landing #treatmentsCarousel .lux-dots{ margin-bottom: 3.5rem; } }
+
+/* Slide aspect */
+#boca-landing .lux-slide{ position: relative; aspect-ratio: 4 / 3; }
+@media (min-width:768px){ #boca-landing .lux-slide{ aspect-ratio: 16 / 10; } }
+#boca-landing .lux-slide img.media{ display:block; }
+
+/* Testimonials */
+#boca-landing .lux-t{ position: relative; }
+#boca-landing .lux-t-viewport{ position: relative; min-height: 260px; }
+#boca-landing .lux-t-item{ position:absolute; inset:0; opacity:0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+#boca-landing .lux-t-item.is-active{ position:relative; opacity:1; transform:none; }
+#boca-landing .lux-t-quote{ font-size: clamp(1.125rem, 1vw + 1rem, 1.375rem); line-height: 1.6; }
+#boca-landing .lux-t-mark{ height: 28px; width: 28px; border-radius: 9999px; background: var(--brand-50); border: 1px solid var(--brand-200); display:flex; align-items:center; justify-content:center; }
+#boca-landing .lux-t-mark svg{ width: 14px; height: 14px; opacity:.7; }
+#boca-landing .lux-t-dots .lux-dot{ height:8px; width:8px; border-radius:9999px; background: var(--brand-200); opacity:.7; transition: opacity .3s ease, transform .3s ease; }
+#boca-landing .lux-t-dots .lux-dot.is-active{ background: var(--brand-500); opacity:1; transform: scale(1.1); }
+
+/* Time-based launch progress */
+#boca-landing .progress-wrap{
+  height: 12px; width: 100%;
+  border: 1px solid var(--brand-200);
+  background: rgba(246,242,236,0.7);
+  border-radius: 9999px; overflow: hidden;
+}
+#boca-landing .progress-fill{
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-400));
+  transition: width 1.2s ease; /* a touch longer so the first fill feels smooth */
+}
+
+/* Urgency states for the time-based progress bar */
+#boca-landing .progress-fill{
+  position: relative;
+  transition: width 1.2s ease, background 300ms ease;
+}
+
+/* Warmer gradient once we cross 80% */
+#boca-landing .progress-fill.is-urgent{
+  background: linear-gradient(90deg, var(--brand-500), #a8896f);
+}
+
+/* Stronger emphasis at 95% */
+#boca-landing .progress-fill.is-critical{
+  background: linear-gradient(90deg, #b17f63, #8f6a55);
+}
+
+/* Cap highlight that can pulse when urgent */
+#boca-landing .progress-fill::after{
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 12px;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.6);
+  box-shadow: 0 0 14px rgba(174,156,134,0.55);
+  transform: translateX(40%);
+  opacity: 0; /* off by default */
+}
+
+/* Turn on the cap highlight when urgent or critical */
+#boca-landing .progress-fill.is-urgent::after,
+#boca-landing .progress-fill.is-critical::after{
+  opacity: 1;
+  animation: boca-cap-pulse 1.6s ease-out infinite;
+}
+
+@keyframes boca-cap-pulse{
+  0%   { box-shadow: 0 0 10px rgba(174,156,134,0.45); }
+  50%  { box-shadow: 0 0 18px rgba(174,156,134,0.85); }
+  100% { box-shadow: 0 0 10px rgba(174,156,134,0.45); }
+}
+
+
+/* Modal shell */
+#boca-landing .boca-modal.hidden { display: none; }
+#boca-landing .boca-modal { position: fixed; inset: 0; z-index: 100; }
+
+/* Overlay */
+#boca-landing .boca-modal__overlay{
+  position: absolute; inset: 0;
+  background: rgba(17,24,39,0.45);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+/* Panel */
+#boca-landing .boca-modal__panel{
+  position: relative;
+  max-width: 780px; width: calc(100% - 2rem);
+  margin: 8vh auto 0 auto;
+  border-radius: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--brand-200);
+  box-shadow: 0 24px 64px rgba(0,0,0,.18);
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform .28s ease, opacity .28s ease;
+}
+
+/* Content and close */
+#boca-landing .boca-modal__content{ padding: 1.25rem; }
+@media (min-width:768px){ #boca-landing .boca-modal__content{ padding: 1.75rem; } }
+#boca-landing .boca-modal__close{
+  position: absolute; top: 12px; right: 12px;
+  height: 40px; width: 40px; border-radius: 9999px;
+  border: 1px solid var(--brand-200); background: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+#boca-landing .boca-modal__close:hover{ background: var(--brand-50); }
+
+/* View switch */
+#boca-landing .boca-modal__view.hidden{ display: none; }
+
+/* Enter state toggled by JS */
+#boca-landing .boca-modal.is-open .boca-modal__overlay{ opacity: 1; }
+#boca-landing .boca-modal.is-open .boca-modal__panel{
+  transform: translateY(0); opacity: 1;
+}
