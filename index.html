@@ -463,12 +463,13 @@
     <span id="spotsLeftLabel" class="text-slate-700 font-medium">Founding spots left: <span id="spotsLeft">—</span></span>
   </div>
 </div>
-          <form class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Full name" type="text" />
-            <input class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Email address" type="email" />
-            <input class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)] md:col-span-2" placeholder="Phone (optional)" type="tel" />
-            <button type="button" class="rounded-2xl px-6 py-3 font-semibold text-white btn-primary soft-shadow md:col-span-2">Reserve my spot</button>
+          <form id="vipForm" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" autocomplete="on" novalidate data-endpoint="https://formsubmit.co/ajax/nsmprimeone@gmail.com" method="post">
+            <input id="vipName" name="name" class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Full name" type="text" autocomplete="name" required />
+            <input id="vipEmail" name="email" class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Email address" type="email" inputmode="email" autocomplete="email" required />
+            <input id="vipPhone" name="phone" class="rounded-2xl border border-brand px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)] md:col-span-2" placeholder="Phone (optional)" type="tel" inputmode="tel" autocomplete="tel" />
+            <button id="vipSubmit" type="submit" class="rounded-2xl px-6 py-3 font-semibold text-white btn-primary soft-shadow md:col-span-2">Reserve my spot</button>
             <p class="text-xs text-slate-500 md:col-span-2">By joining you agree to simple updates and privacy friendly terms.</p>
+            <div id="vipStatus" class="text-sm md:col-span-2" role="status" aria-live="polite"></div>
           </form>
         </div>
         <div class="lg:col-span-2">
@@ -553,7 +554,7 @@
         <h3 id="blueprintTitle" class="text-2xl font-bold">Boca Blueprint</h3>
         <p class="mt-2 text-slate-600 text-sm">Short intake so we can prep a custom plan preview for your consult.</p>
 
-        <form id="blueprintForm" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <form id="blueprintForm" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" novalidate data-endpoint="https://formsubmit.co/ajax/nsmprimeone@gmail.com" method="post">
           <div class="md:col-span-2">
             <label class="text-sm font-medium text-slate-700">Full name</label>
             <input required name="name" class="mt-1 rounded-2xl border border-brand px-4 py-3 w-full focus:outline-none focus:ring-2 focus:ring-[var(--brand-300)]" placeholder="Your name" type="text" />
@@ -616,9 +617,11 @@
             </div>
           </div>
 
+          <div id="blueprintStatus" class="text-sm md:col-span-2" role="status" aria-live="polite"></div>
+
           <div class="md:col-span-2 flex items-center justify-between gap-3">
             <div class="text-xs text-slate-500">We will confirm by your preferred method.</div>
-            <button type="submit" class="rounded-2xl px-6 py-3 font-semibold text-white btn-primary soft-shadow">Save and continue</button>
+            <button id="blueprintSubmit" type="submit" class="rounded-2xl px-6 py-3 font-semibold text-white btn-primary soft-shadow">Save and continue</button>
           </div>
         </form>
       </div>

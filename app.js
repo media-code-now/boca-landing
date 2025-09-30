@@ -47,6 +47,150 @@ const bpEmailInput = blueprintForm ? blueprintForm.querySelector('input[name="em
 const bpPhoneInput = blueprintForm ? blueprintForm.querySelector('input[name="phone"]') : null;
 
 
+// ---- Lead submission helpers ----
+const vipStatus = document.getElementById('vipStatus');
+const vipSubmitBtn = document.getElementById('vipSubmit');
+const blueprintStatus = document.getElementById('blueprintStatus');
+const blueprintSubmitBtn = document.getElementById('blueprintSubmit');
+
+const LEAD_LOCAL_STORAGE_KEY = 'bocaLeadQueue';
+
+function setFormStatus(el, kind, message){
+  if (!el) return;
+  const classes = ['text-green-600', 'text-red-600', 'text-slate-600'];
+  el.classList.remove(...classes);
+  el.textContent = message || '';
+  if (!message) return;
+  if (kind === 'success') el.classList.add('text-green-600');
+  else if (kind === 'error') el.classList.add('text-red-600');
+  else el.classList.add('text-slate-600');
+}
+
+function toggleSubmitting(btn, isSubmitting, pendingText){
+  if (!btn) return;
+  if (!btn.dataset.defaultText){
+    btn.dataset.defaultText = btn.textContent.trim();
+  }
+  btn.disabled = Boolean(isSubmitting);
+  btn.classList.toggle('opacity-70', isSubmitting);
+  btn.classList.toggle('cursor-not-allowed', isSubmitting);
+  btn.textContent = isSubmitting ? (pendingText || 'Submitting…') : btn.dataset.defaultText;
+}
+
+function simpleEmailValid(value){
+  if (!value) return false;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailPattern.test(value);
+}
+
+function persistLeadLocally(payload){
+  if (!window.localStorage) return;
+  try {
+    const existingRaw = localStorage.getItem(LEAD_LOCAL_STORAGE_KEY);
+    let items = [];
+    if (existingRaw){
+      const parsed = JSON.parse(existingRaw);
+      if (Array.isArray(parsed)) items = parsed;
+    }
+    const storedPayload = { ...payload, storedAt: new Date().toISOString() };
+    items.unshift(storedPayload);
+    const capped = items.slice(0, 10);
+    localStorage.setItem(LEAD_LOCAL_STORAGE_KEY, JSON.stringify(capped));
+  } catch (err) {
+    console.warn('Unable to persist lead locally', err);
+  }
+}
+
+async function submitLead(form, payload){
+  if (!form) return { ok: false, error: 'Form unavailable' };
+  const endpoint = form.dataset.endpoint || form.getAttribute('action') || '';
+  if (!endpoint){
+    persistLeadLocally(payload);
+    return { ok: true, offline: true };
+  }
+
+  const method = (form.getAttribute('method') || 'POST').toUpperCase();
+  try {
+    const res = await fetch(endpoint, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok){
+      const contentType = res.headers.get('content-type') || '';
+      let errorText = '';
+      if (contentType.includes('application/json')){
+        try {
+          const data = await res.json();
+          errorText = data.message || data.error || JSON.stringify(data);
+        } catch (parseErr) {
+          errorText = res.statusText;
+        }
+      } else {
+        errorText = await res.text();
+      }
+      return { ok: false, error: errorText || res.statusText };
+    }
+    return { ok: true };
+  } catch (err) {
+    persistLeadLocally({ ...payload, fallback: 'network-error', error: err.message });
+    return { ok: false, error: err.message || 'Network error' };
+  }
+}
+
+if (vipForm){
+  vipForm.addEventListener('submit', async (event)=>{
+    event.preventDefault();
+    const fd = new FormData(vipForm);
+    const name = (fd.get('name') || '').toString().trim();
+    const email = (fd.get('email') || '').toString().trim();
+    const phone = (fd.get('phone') || '').toString().trim();
+
+    if (!name){
+      setFormStatus(vipStatus, 'error', 'Please share your name so we know who to welcome.');
+      if (vipNameInput) vipNameInput.focus();
+      return;
+    }
+    if (!simpleEmailValid(email)){
+      setFormStatus(vipStatus, 'error', 'Add a valid email so we can send your updates.');
+      if (vipEmailInput) vipEmailInput.focus();
+      return;
+    }
+
+    const payload = {
+      type: 'vip',
+      _subject: 'Boca VIP Form Submission',
+      _replyto: email,
+      name,
+      email,
+      phone,
+      page: window.location.href,
+      submittedAt: new Date().toISOString()
+    };
+
+    setFormStatus(vipStatus, 'pending', 'Sending your VIP request…');
+    toggleSubmitting(vipSubmitBtn, true, 'Submitting…');
+
+    const result = await submitLead(vipForm, payload);
+
+    if (result.ok){
+      const offlineNote = result.offline ? ' (saved locally)' : '';
+      setFormStatus(vipStatus, 'success', `Thank you, you are on the VIP list${offlineNote}. We will be in touch.`);
+      vipForm.classList.add('is-complete');
+      prefillBlueprintFromVIP();
+    } else {
+      console.error('VIP form submission failed', result.error);
+      setFormStatus(vipStatus, 'error', 'Something went wrong, please try again or call us.');
+    }
+
+    toggleSubmitting(vipSubmitBtn, false);
+  });
+}
+
+
 function getVipFieldValue(el){
   return el && typeof el.value === 'string' ? el.value.trim() : '';
 }
@@ -358,11 +502,21 @@ updateCountdownAndProgress();
     blueprintModal.classList.remove('hidden');
     blueprintModal.classList.add('is-open');
     blueprintModal.setAttribute('aria-hidden', 'false');
-    // reset to intake view
+    // Reset to intake view
     blueprintIntake.classList.remove('hidden');
     blueprintConfirm.classList.add('hidden');
 
-    // Prefill from VIP form
+    // Reset statuses and button state
+    setFormStatus(blueprintStatus, null, '');
+    toggleSubmitting(blueprintSubmitBtn, false);
+
+    if (blueprintForm) {
+      const shouldReset = blueprintForm.classList.contains('is-complete');
+      blueprintForm.classList.remove('is-complete');
+      if (shouldReset) blueprintForm.reset();
+    }
+
+    // Prefill from VIP form (runs after reset when needed)
     prefillBlueprintFromVIP();
 
     const first = getFocusable()[0];
@@ -397,33 +551,75 @@ updateCountdownAndProgress();
 
 // Handle intake submit -> confirm view
 if (blueprintForm){
-  blueprintForm.addEventListener('submit', (e)=>{
+  blueprintForm.addEventListener('submit', async (e)=>{
     e.preventDefault();
     const fd = new FormData(blueprintForm);
     const name = (fd.get('name') || '').toString().trim();
     const email = (fd.get('email') || '').toString().trim();
     const phone = (fd.get('phone') || '').toString().trim();
+    const goal = (fd.get('goal') || '').toString().trim();
     const timeline = (fd.get('timeline') || '').toString();
     const contact = (fd.get('contact') || '').toString();
+    const priorities = fd.getAll('priorities').map((p)=> p && p.toString().trim()).filter(Boolean);
 
-    // Confirmation copy
-    const who = name ? `${name}, ` : '';
-    confirmMsg.textContent = `${who}your custom plan preview will be ready at consult.`;
+    if (!name){
+      setFormStatus(blueprintStatus, 'error', 'Please add your name so we can personalize your plan.');
+      const nameInput = blueprintForm.querySelector('input[name="name"]');
+      if (nameInput) nameInput.focus();
+      return;
+    }
 
-    // Optional - pass details to scheduler via query params
-    // Replace with your real scheduling URL
-    const schedBase = '#';
-    const params = new URLSearchParams({
-      name, email, phone, timeline
-    });
-    scheduleLink.href = `${schedBase}?${params.toString()}`;
+    if (!simpleEmailValid(email)){
+      setFormStatus(blueprintStatus, 'error', 'Add a valid email so we can deliver your plan.');
+      if (bpEmailInput) bpEmailInput.focus();
+      return;
+    }
 
-    // Focus the preferred contact choice if they picked text
-    if (contact === 'text' && textLink) textLink.focus();
+    const payload = {
+      type: 'blueprint',
+      _subject: 'Boca Blueprint Form Submission',
+      _replyto: email,
+      name,
+      email,
+      phone,
+      goal,
+      timeline,
+      preferredContact: contact,
+      priorities: priorities.length ? priorities.join(', ') : 'Not specified',
+      page: window.location.href,
+      submittedAt: new Date().toISOString()
+    };
 
-    // Swap views
-    blueprintIntake.classList.add('hidden');
-    blueprintConfirm.classList.remove('hidden');
+    setFormStatus(blueprintStatus, 'pending', 'Saving your Boca Blueprint details…');
+    toggleSubmitting(blueprintSubmitBtn, true, 'Submitting…');
+
+    const result = await submitLead(blueprintForm, payload);
+
+    if (result.ok){
+      setFormStatus(blueprintStatus, 'success', 'Details received. Loading confirmation…');
+      setTimeout(()=> setFormStatus(blueprintStatus, null, ''), 1200);
+
+      const who = name ? `${name}, ` : '';
+      const baseMsg = `${who}your custom plan preview will be ready at consult.`;
+      const offlineNote = result.offline ? ' We saved your details locally and will sync once we reconnect.' : '';
+      confirmMsg.textContent = `${baseMsg}${offlineNote}`;
+
+      const schedBase = '#';
+      const params = new URLSearchParams({ name, email, phone, timeline });
+      scheduleLink.href = `${schedBase}?${params.toString()}`;
+
+      blueprintForm.classList.add('is-complete');
+      blueprintIntake.classList.add('hidden');
+      blueprintConfirm.classList.remove('hidden');
+
+      if (contact === 'text' && textLink) textLink.focus();
+      else if (scheduleLink) scheduleLink.focus();
+    } else {
+      console.error('Blueprint form submission failed', result.error);
+      setFormStatus(blueprintStatus, 'error', 'We could not send this right now. Please try again or call us.');
+    }
+
+    toggleSubmitting(blueprintSubmitBtn, false, 'Submitting…');
   });
 }
 
